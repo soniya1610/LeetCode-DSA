@@ -1,23 +1,24 @@
 class Solution {
     public int minimumBuckets(String hamsters) {
-        int answer = 0;
-        int lastBucket = -2;
         int n = hamsters.length();
-
+        char[] s = hamsters.toCharArray();
+        int ans = 0;
         for (int i = 0; i < n; i++) {
-            if (hamsters.charAt(i) != 'H') continue;
-            if (lastBucket == i - 1) continue;
-
-            if (i + 1 < n && hamsters.charAt(i + 1) == '.') {
-                lastBucket = i + 1;
-                answer++;
-            } else if (i > 0 && hamsters.charAt(i - 1) == '.') {
-                lastBucket = i - 1;
-                answer++;
-            } else {
-                return -1;
+            if (s[i] == 'H') {
+                if ((i > 0 && s[i - 1] == 'B') || (i + 1 < n && s[i + 1] == 'B')) {
+                    continue;
+                }
+                if (i + 1 < n && s[i + 1] == '.') {
+                    s[i + 1] = 'B';
+                    ans++;
+                } else if (i > 0 && s[i - 1] == '.') {
+                    s[i - 1] = 'B';
+                    ans++;
+                } else {
+                    return -1;
+                }
             }
         }
-        return answer;
+        return ans;
     }
 }
