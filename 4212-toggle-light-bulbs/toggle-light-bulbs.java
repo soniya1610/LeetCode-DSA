@@ -2,30 +2,20 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
 
-        Collections.sort(bulbs);
+        Set<Integer> set = new HashSet<>();
 
-        List<Integer> list = new ArrayList<>();
-
-        int i = 0;
-
-        while (i < bulbs.size()) {
-
-            int count = 1;
-            int current = bulbs.get(i);
-
-            while (i + 1 < bulbs.size() &&
-                   bulbs.get(i).equals(bulbs.get(i + 1))) {
-                count++;
-                i++;
+        for (int bulb : bulbs) {
+            if (set.contains(bulb)) {
+                set.remove(bulb);
+            } else {
+                set.add(bulb);
             }
-
-            if (count % 2 != 0) {
-                list.add(current);
-            }
-
-            i++;
         }
 
-        return list;
+        List<Integer> result = new ArrayList<>(set);
+
+        Collections.sort(result);
+
+        return result;
     }
 }
